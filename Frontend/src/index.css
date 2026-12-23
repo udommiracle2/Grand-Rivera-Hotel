@@ -51,7 +51,7 @@ p{
 }
 
 .hero{
-  font-size: 44px;
+  font-size: 54px;
 }
 
 @media screen and (min-width: 768px) {
@@ -61,5 +61,9 @@ p{
 
   p{
     font-size: 18px;
+  }
+
+  .hero {
+      font-size: 94px;
   }
 }
