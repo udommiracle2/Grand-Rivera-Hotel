@@ -12,7 +12,7 @@ function Amenities() {
             <div className="flex flex-col mt-14 justify-center items-center">
                 <h2 className="text-3xl font-bold mb-6">Our amenities </h2>
                 <div className="grid grid-cols-2 justify-items-start gap-10 w-full max-w-4xl">
-                    <div className="text-2xl flex gap-4">
+                    <div className="text-[17px] flex gap-4">
                         <FontAwesomeIcon icon={faSmokingBan} />
                         <p>Non-smoking rooms</p>
                     </div>
