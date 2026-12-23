@@ -30,16 +30,9 @@ function Navbar() {
     return (
         <nav className='sticky top-0 z-50 bg-[var(--bg)] text-[var(--text)] px-6 py-4 transition-colors duration-500'>
             <div className='flex flex-wrap items-center justify-between'>
-                <h2 className='pinyon-script-regular text-[36px]'>Grand Rivera</h2>
-
+                <h2 className='pinyon-script-regular text-[28px] md:text-[36px]'>Grand Rivera</h2>
+                
                 <div className='flex items-center gap-4 md:order-3'>
-                    {!user && (
-                        <>
-                            <Link to="/login" onClick={() => setOpen(false)} className={linkClass}>Login</Link>
-                            <Link to="/register" onClick={() => setOpen(false)} className={linkClass}>Register</Link>
-                        </>
-                    )}
-
                     {user && (
                         <>
                             {user.role === "admin" && (
@@ -52,13 +45,16 @@ function Navbar() {
                         </>
                     )}
                     
-                    <button onClick={() => setDark(!dark)} className='cursor-pointer'>
-                        <img src={dark ? sun : moon} alt="Theme change" className='w-6 h-6' />
-                    </button>
+                    <div className='flex justify-center item-center gap-3'>
+                        <button onClick={() => setDark(!dark)} className='cursor-pointer'>
+                            <img src={dark ? sun : moon} alt="Theme change" className='w-6 h-6' />
+                        </button>
 
-                    <button onClick={() => setOpen(!open)} className='cursor-pointer md:hidden'>
-                        <FontAwesomeIcon icon={open ? faClose : faBars} className="text-2xl" />
-                    </button>
+                        <button onClick={() => setOpen(!open)} className='cursor-pointer md:hidden'>
+                            <FontAwesomeIcon icon={open ? faClose : faBars} className="text-2xl" />
+                        </button>
+                    </div>
+                    
                 </div>
 
                 <div className={`${open ? "max-h-96 pt-3" : "max-h-0"} flex w-full flex-col gap-3 overflow-hidden text-lg transition-all duration-500 md:max-h-none md:w-auto md:flex-row md:pt-0`}>
@@ -76,6 +72,13 @@ function Navbar() {
                     <Link to="/find-booking" onClick={() => setOpen(false)} className={linkClass}>
                         Manage booking
                     </Link>
+                
+                    {!user && (
+                        <div className={`${open ? "max-h-96 pt-3" : "max-h-0"} flex flex-col w-full gap-3 overflow-hidden text-[17px] transition-all duration-500 md:max-h-none md:w-auto md:flex-row md:pt-0`}>
+                            <Link to="/login" onClick={() => setOpen(false)} className={linkClass}>Login</Link>
+                            <Link to="/register" onClick={() => setOpen(false)} className={linkClass}>Register</Link>
+                        </div>
+                    )}
 
                 
                 </div>

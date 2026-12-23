@@ -17,7 +17,7 @@ function FAQ() {
     return (
         <div className="py-15 px-5">
             <div>
-                <h1 className="text-4xl text-center font-bold pb-1.5">Frequently Asked Questions</h1>
+                <h1 className="text-center font-bold pb-1.5">Frequently Asked Questions</h1>
             </div>
 
             <div>
@@ -28,9 +28,9 @@ function FAQ() {
                             <button
                                 onClick={() => setOpenFaq(isOpen ? null : i)}
                                 aria-expanded={isOpen}
-                                className="w-full flex items-center justify-between gap-4 cursor-pointer p-4 text-left font-semibold text-lg"
+                                className="w-full flex items-center justify-between gap-4 cursor-pointer p-4 text-left font-semibold text-[14px] md:text-[18px]"
                             >{item.q}
-                            <span> <FontAwesomeIcon className="text-2xl" icon={faChevronCircleDown}/> </span>
+                            <span> <FontAwesomeIcon className="text-[18px]" icon={faChevronCircleDown}/> </span>
                             </button>
 
                             <div
@@ -38,7 +38,7 @@ function FAQ() {
                                     }`}
                             >
                                 <div className="overflow-hidden">
-                                    <p className="px-4 pb-4 text-[18px]">{item.a}</p>
+                                    <p className="px-4 pb-4 text-[14px] md:text-[18px]">{item.a}</p>
                                 </div>
                             </div>
                         </div>

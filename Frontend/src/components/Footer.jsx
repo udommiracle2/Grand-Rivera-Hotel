@@ -24,7 +24,7 @@ function Footer() {
             <Link
               key={link.to}
               to={link.to}
-              className='transition-colors text-2xl duration-300 text-[#E8D8B9] md:text-3xl'
+              className='transition-colors text-[16px] duration-300 text-[#E8D8B9] md:text-[19px]'
             >
               {link.name}
             </Link>
@@ -36,7 +36,7 @@ function Footer() {
           <a href=""><FontAwesomeIcon icon={faXTwitter}/></a>
           <a href=""><FontAwesomeIcon icon={faFacebook}/></a>
         </div>
-        <div className="mt-30 text-[#E8D8B9]">
+        <div className="mt-25 text-[12px] text-[#E8D8B9] md:text-[15px]">
           &copy; {currentYear} Grand Rivera. All rights reserved.
         </div>
       </div>

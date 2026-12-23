@@ -27,12 +27,12 @@
 }
 
 .btn{
-  padding: 20px;
+  padding: 14px;
   margin-top: 5px;
   background: var(--btn-bg);
   color: var(--btn-text);
   font-weight: 600;
-  font-size: 20px;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -40,4 +40,26 @@
   font-family: "Pinyon Script", cursive;
   font-weight: 400;
   font-style: normal;
+}
+
+h2, h1{
+  font-size: 25px;
+}
+
+p{
+  font-size: 14px;
+}
+
+.hero{
+  font-size: 44px;
+}
+
+@media screen and (min-width: 768px) {
+  h2, h1{
+    font-size: 36px;
+  }
+
+  p{
+    font-size: 18px;
+  }
 }
