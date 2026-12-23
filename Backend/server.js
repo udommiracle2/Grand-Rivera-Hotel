@@ -70,4 +70,8 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/auth", authRoutes);
 
-app.listen(process.env.PORT || 5000, () => console.log("API running"));
+export default app;
+
+if (!process.env.VERCEL) {
+    app.listen(process.env.PORT || 5000, () => console.log("API running"));
+}

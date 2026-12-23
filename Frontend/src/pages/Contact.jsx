@@ -2,10 +2,10 @@ import { useState } from "react";
 import { api } from "../api";
 
 const HOTEL = {
-  address: "12 Example Street, Lagos, Nigeria",
+  address: "12 Ikotun Street, Lagos, Nigeria",
   phone: "+234 800 000 0000",
-  whatsapp: "2348000000000", // digits only, with country code
-  email: "reservations@yourdomain.com",
+  whatsapp: "2349022206167", 
+  email: "udommiracle2@gmail.com",
   hours: "Front desk open 24 hours",
 };
 
@@ -96,7 +96,7 @@ function Contact() {
 
               {error && <p className="text-sm text-red-500">{error}</p>}
 
-              {/* Spam trap: hidden from people, bots fill it in */}
+            
               <input
                 name="website"
                 value={form.website}

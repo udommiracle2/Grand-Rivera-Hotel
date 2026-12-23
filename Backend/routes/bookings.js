@@ -8,9 +8,8 @@ const router = express.Router();
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_NIGHTS = 30;
-const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I
+const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; 
 
-// Dates are cast to text so the timezone can never shift them by a day
 const SELECT_BOOKING = `
     SELECT b.id, b.reference, b.room_id, r.title AS room_title,
         b.guest_name, b.guest_email, b.guest_phone,
@@ -59,7 +58,6 @@ router.get("/availability", async (req, res) => {
     res.json({ available: rows.length === 0, nights: stay.nights });
 });
 
-// Dates already taken for a room (for greying out a calendar)
 router.get("/room/:roomId/booked", async (req, res) => {
     if (!Number.isInteger(Number(req.params.roomId)))
         return res.status(400).json({ message: "Invalid room" });
@@ -115,10 +113,13 @@ router.post("/", optionalAuth, async (req, res) => {
                     `${SELECT_BOOKING} WHERE b.reference = $1`,
                     [reference]
                 );
+                
                 // Send the email in the background so a mail problem never blocks the booking
-                sendBookingEmail(rows[0]).catch((err) =>
-                    console.error("Confirmation email failed:", err.message)
-                );
+                try {
+                    await sendBookingEmail(rows[0]);
+                } catch (err) {
+                    console.error("Confirmation email failed:", err.message);
+                }
                 return res.status(201).json(rows[0]);
             } catch (err) {
                 if (err.code === "23P01")
