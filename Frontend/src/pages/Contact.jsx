@@ -1,227 +1,165 @@
 import { useState } from "react";
+import { api } from "../api";
+
+const HOTEL = {
+  address: "12 Example Street, Lagos, Nigeria",
+  phone: "+234 800 000 0000",
+  whatsapp: "2348000000000", // digits only, with country code
+  email: "reservations@yourdomain.com",
+  hours: "Front desk open 24 hours",
+};
+
+const inputClass =
+  "w-full bg-transparent border border-(--text)/40 rounded-lg px-4 py-3 outline-none focus:border-[#FF8C2B]";
+
+const emptyForm = { name: "", email: "", phone: "", message: "", website: "" };
 
 function Contact() {
+  const [form, setForm] = useState(emptyForm);
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "General Inquiry",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim())
+      return setError("Please fill in your name, email and message.");
+
+    setLoading(true);
+    try {
+      await api("/contact", { method: "POST", body: form });
+      setSent(true);
+      setForm(emptyForm);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Replace with your API / email handler
-    console.log("Inquiry submitted:", formData);
-    setSubmitted(true);
-    setFormData({
-      name: "",
-      email: "",
-      subject: "General Inquiry",
-      message: "",
-    });
+  const details = [
+    ["Address", HOTEL.address],
+    ["Phone", <a key="p" href={`tel:${HOTEL.phone.replace(/\s/g, "")}`} className="underline">{HOTEL.phone}</a>],
+    ["WhatsApp", <a key="w" href={`https://wa.me/${HOTEL.whatsapp}`} target="_blank" rel="noreferrer" className="underline">Chat with us</a>],
+    ["Email", <a key="e" href={`mailto:${HOTEL.email}`} className="underline">{HOTEL.email}</a>],
+    ["Hours", HOTEL.hours],
+  ];
 
-    return (
-      <main className="min-h-screen w-full bg-[#EAE0CC] px-6 py-16 text-[#141D33] transition-colors duration-300 dark:bg-[#1B2845] dark:text-[#F4EFE6]">
-        <div className="mx-auto max-w-6xl">
-          {/* Header */}
-          <header className="mb-12 text-center">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9436] dark:text-[#F5E6CC]">
-              Get in Touch
-            </p>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Contact Grand Rivera
-            </h1>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#4A5568] dark:text-[#CBD5E1]">
-              Questions about your reservation, private events, or suite
-              amenities? Our concierge team is available 24/7.
-            </p>
-          </header>
-
-          {/* Main Grid */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Left: Contact Info Card */}
-            <section className="flex flex-col justify-between rounded-2xl border border-[#1B2845]/25 p-8 dark:border-[#F5E6CC]/35 lg:col-span-5">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="text-lg font-semibold">Hotel Concierge</h2>
-                  <p className="mt-1 text-sm text-[#4A5568] dark:text-[#CBD5E1]">
-                    Reach out directly for immediate booking assistance or special
-                    requests.
-                  </p>
-                </div>
-
-                <div className="space-y-5 text-sm">
-                  <div>
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#FF9436] dark:text-[#F5E6CC]">
-                      Address
-                    </span>
-                    <p className="mt-1 text-[#141D33] dark:text-[#F4EFE6]">
-                      120 Rivera Boulevard, Victoria Island
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#FF9436] dark:text-[#F5E6CC]">
-                      Phone
-                    </span>
-                    <p className="mt-1 text-[#141D33] dark:text-[#F4EFE6]">
-                      +1 (555) 234-5678
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#FF9436] dark:text-[#F5E6CC]">
-                      Email
-                    </span>
-                    <p className="mt-1 text-[#141D33] dark:text-[#F4EFE6]">
-                      concierge@grandrivera.com
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#FF9436] dark:text-[#F5E6CC]">
-                      Reception Hours
-                    </span>
-                    <p className="mt-1 text-[#141D33] dark:text-[#F4EFE6]">
-                      Open 24 hours, 7 days a week
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Subtle Check-in/out pill */}
-              <div className="mt-10 flex items-center justify-between rounded-full border border-[#1B2845]/30 px-5 py-2.5 text-xs font-medium dark:border-[#F5E6CC]/35">
-                <span>Check-in: 3:00 PM</span>
-                <span className="opacity-40">|</span>
-                <span>Check-out: 12:00 PM</span>
-              </div>
-            </section>
-
-            {/* Right: Contact Form */}
-            <section className="rounded-2xl border border-[#1B2845]/25 p-8 dark:border-[#F5E6CC]/35 lg:col-span-7">
-              <h2 className="mb-6 text-lg font-semibold">Send a Message</h2>
-
-              {submitted ? (
-                <div className="rounded-xl border border-[#FF9436]/50 bg-[#FF9436]/10 p-6 text-center dark:border-[#F5E6CC]/40 dark:bg-[#F5E6CC]/10">
-                  <p className="text-base font-semibold">Message Received</p>
-                  <p className="mt-2 text-sm text-[#4A5568] dark:text-[#CBD5E1]">
-                    Thank you for contacting Grand Rivera. Our team will reply
-                    shortly.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="mt-5 rounded-md bg-[#FF9436] px-6 py-2.5 text-sm font-semibold text-[#141D33] transition hover:brightness-105 dark:bg-[#F5E6CC] dark:text-[#1B2845]"
-                  >
-                    Send another message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="name"
-                        className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-[#4A5568] dark:text-[#CBD5E1]"
-                      >
-                        Full Name
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="John Doe"
-                        className="w-full rounded-md border border-[#1B2845]/30 bg-transparent px-4 py-2.5 text-sm outline-none transition placeholder:text-[#4A5568]/60 focus:border-[#FF9436] dark:border-[#F5E6CC]/35 dark:placeholder:text-[#CBD5E1]/50 dark:focus:border-[#F5E6CC]"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-[#4A5568] dark:text-[#CBD5E1]"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="john@example.com"
-                        className="w-full rounded-md border border-[#1B2845]/30 bg-transparent px-4 py-2.5 text-sm outline-none transition placeholder:text-[#4A5568]/60 focus:border-[#FF9436] dark:border-[#F5E6CC]/35 dark:placeholder:text-[#CBD5E1]/50 dark:focus:border-[#F5E6CC]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="subject"
-                      className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-[#4A5568] dark:text-[#CBD5E1]"
-                    >
-                      Inquiry Type
-                    </label>
-                    <select
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      className="w-full rounded-md border border-[#1B2845]/30 bg-[#EAE0CC] px-4 py-2.5 text-sm outline-none transition focus:border-[#FF9436] dark:border-[#F5E6CC]/35 dark:bg-[#1B2845] dark:focus:border-[#F5E6CC]"
-                    >
-                      <option value="General Inquiry">General Inquiry</option>
-                      <option value="Room Reservation">Room Reservation</option>
-                      <option value="Executive & Presidential Suites">
-                        Executive & Presidential Suites
-                      </option>
-                      <option value="Manage Existing Booking">
-                        Manage Existing Booking
-                      </option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="message"
-                      className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-[#4A5568] dark:text-[#CBD5E1]"
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={5}
-                      required
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="How can we help you?"
-                      className="w-full resize-none rounded-md border border-[#1B2845]/30 bg-transparent px-4 py-2.5 text-sm outline-none transition placeholder:text-[#4A5568]/60 focus:border-[#FF9436] dark:border-[#F5E6CC]/35 dark:placeholder:text-[#CBD5E1]/50 dark:focus:border-[#F5E6CC]"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full rounded-md bg-[#FF9436] py-3 text-sm font-semibold text-[#141D33] transition hover:brightness-105 active:scale-[0.99] dark:bg-[#F5E6CC] dark:text-[#1B2845]"
-                  >
-                    Send Message
-                  </button>
-                </form>
-              )}
-            </section>
-          </div>
+  return (
+    <div className="text-(--text) bg-(--bg) px-5 py-12">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-10">
+          <h1 className="text-4xl font-bold">Contact us</h1>
+          <p className="mt-2 opacity-80">
+            Questions about a stay, an event or your booking? We'd love to help.
+          </p>
         </div>
-      </main>
-    )
-  }
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Hotel details */}
+          <div className="border border-(--text)/40 rounded-2xl p-6 flex flex-col gap-4 self-start">
+            <h2 className="text-2xl font-bold">Get in touch</h2>
+            <dl className="flex flex-col gap-3">
+              {details.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-sm opacity-70">{label}</dt>
+                  <dd className="font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Form */}
+          {sent ? (
+            <div className="border border-(--text)/40 rounded-2xl p-8 text-center self-start">
+              <h2 className="text-2xl font-bold">Message sent</h2>
+              <p className="mt-2 opacity-80">
+                Thank you. We'll reply to your email as soon as we can.
+              </p>
+              <button
+                onClick={() => setSent(false)}
+                className="mt-6 underline font-semibold cursor-pointer"
+              >
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="border border-(--text)/40 rounded-2xl p-6 flex flex-col gap-4"
+            >
+              <h2 className="text-2xl font-bold">Send a message</h2>
+
+              {error && <p className="text-sm text-red-500">{error}</p>}
+
+              {/* Spam trap: hidden from people, bots fill it in */}
+              <input
+                name="website"
+                value={form.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
+              <label className="flex flex-col gap-1">
+                <span className="font-medium">Full name</span>
+                <input name="name" value={form.name} onChange={handleChange} placeholder="Your name" className={inputClass} />
+              </label>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className="flex flex-col gap-1">
+                  <span className="font-medium">Email</span>
+                  <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" className={inputClass} />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="font-medium">Phone (optional)</span>
+                  <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="0801 234 5678" className={inputClass} />
+                </label>
+              </div>
+
+              <label className="flex flex-col gap-1">
+                <span className="font-medium">Message</span>
+                <textarea
+                  name="message"
+                  rows={5}
+                  maxLength={3000}
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="How can we help?"
+                  className={`${inputClass} resize-y`}
+                />
+              </label>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-(--btn-bg) text-(--btn-text) font-semibold py-3 rounded-lg hover:opacity-85 transition disabled:opacity-50 cursor-pointer"
+              >
+                {loading ? "Sending..." : "Send message"}
+              </button>
+            </form>
+          )}
+        </div>
+
+        {/* Map: replace the src with your hotel's embed link (see below) */}
+        <div className="mt-10 rounded-2xl overflow-hidden border border-(--text)/40">
+          <iframe
+            title="Grand Rivera location"
+            src="https://www.google.com/maps?q=Lagos,Nigeria&output=embed"
+            className="w-full h-80"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default Contact
+export default Contact;
