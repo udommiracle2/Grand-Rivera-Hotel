@@ -7,8 +7,8 @@ const faqs = [
     { q: "What time is check-in and check-out?", a: "Check-in starts at 1:00 PM and check-out is at 12:00 PM." },
     { q: "Does Grand Rivera provide free WiFi?", a: "WiFi is free at Grand Rivera." },
     { q: "What is the cancellation policy at Grand Rivera?", a: "Cancellation policies may vary depending on the rate or dates of your reservation. Please refer to your reservation confirmation to verify your cancellation policy. If you need further assistance, call the hotel directly or visit the Help Center. Alternatively, you can cancel your reservation online." },
-    { q: "Are pets allowed at Grand Rivera?", a: "Pets are not allowed at Grand Rivera." },
-    { q: "Are musical concerts allowed at Grand Rivera's event halls?", a: "Musical concerts are allowed at Grand Rivera's event halls." }
+    { q: "Are pets allowed at Grand Rivera?", a: "Pets are not allowed at Grand Rivera." }
+//     { q: "Are musical concerts allowed at Grand Rivera's event halls?", a: "Musical concerts are allowed at Grand Rivera's event halls." }
 ];
 
 function FAQ() {
