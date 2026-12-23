@@ -51,3 +51,25 @@ export async function sendBookingEmail(b) {
     </div>`,
     });
 }
+
+
+export async function sendContactEmail({ name, email, phone, message }) {
+    if (!resend) throw new Error("RESEND_API_KEY not set");
+
+    const { error } = await resend.emails.send({
+        from: process.env.MAIL_FROM,
+        to: process.env.CONTACT_TO,
+        replyTo: email, // the hotel hits Reply and it goes to the guest
+        subject: `New message from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "-"}\n\n${message}`,
+        html: `
+    <div style="font-family:Arial,sans-serif;max-width:520px;color:#1B2A4A">
+        <h2>New contact message</h2>
+        <p><b>Name:</b> ${esc(name)}<br>
+        <b>Email:</b> ${esc(email)}<br>
+        <b>Phone:</b> ${esc(phone || "-")}</p>
+        <p style="white-space:pre-wrap">${esc(message)}</p>
+    </div>`,
+    });
+    if (error) throw new Error(error.message);
+}

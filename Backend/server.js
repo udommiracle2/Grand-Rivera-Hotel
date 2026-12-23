@@ -5,17 +5,17 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import roomRoutes from "./routes/rooms.js";
 import authRoutes from "./routes/auth.js";
+import contactRoutes from "./routes/contact.js";
 import bookingRoutes from "./routes/bookings.js";
 
 const app = express();
 
-// If the API sits behind Render, Vercel or another proxy, this lets the
-// rate limiter see each visitor's real IP. Keep it off while testing locally.
+
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
 
 app.use(helmet());
 
-// Only your own website may call this API from a browser
+
 app.use(
     cors({
         origin: (process.env.CLIENT_URL || "http://localhost:5173").split(","),
@@ -33,7 +33,7 @@ const authLimiter = rateLimit({
     message: { message: "Too many attempts. Please try again in a few minutes." },
 });
 
-// Limit on booking creation, lookup and cancel
+
 const bookingLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 30,
@@ -42,7 +42,7 @@ const bookingLimiter = rateLimit({
     message: { message: "Too many requests. Please try again in a few minutes." },
 });
 
-// General limit for everything else
+
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 300,
@@ -51,13 +51,22 @@ const apiLimiter = rateLimit({
     message: { message: "Too many requests. Please slow down." },
 });
 
+const contactLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 5,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { message: "Too many messages. Please try again later." },
+});
+
 app.use("/api", apiLimiter);
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
 app.use("/api/bookings/lookup", bookingLimiter);
 app.use("/api/bookings/cancel", bookingLimiter);
-
 app.use("/api/rooms", roomRoutes);
+app.use("/api/contact", contactLimiter);
+app.use("/api/contact", contactRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/auth", authRoutes);
 
