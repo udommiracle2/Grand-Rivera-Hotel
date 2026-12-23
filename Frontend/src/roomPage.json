@@ -1,0 +1,71 @@
+[
+    {
+        "id": 1,
+        "title": "Grand Guest Room 001",
+        "type": "Guest Rooms",
+        "price": 649.00,
+        "image": [
+            "/src/assets/Images/pexels-albeg-20771828.jpg",
+            "/src/assets/Images/pexels-albeg-20771835.jpg",
+            "/src/assets/Images/pexels-albeg-20771843.jpg",
+            "/src/assets/Images/pexels-albeg-27359993.jpg"
+        ],
+        "details": [
+            "free Wi-Fi ",
+            "air conditioning ",
+            "smart TV "
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Executive Suite 001",
+        "type": "Executive Suite",
+        "price": 1099.00,
+        "image": [
+            "/src/assets/Images/pexels-mographe-34672512.jpg",
+            "/src/assets/Images/executive-suite-001-2.jpg",
+            "/src/assets/Images/executive-suite-001-3.jpg"
+        ],
+        "details": [
+            "separate living area ",
+            "workspace ",
+            "king-size bed ",
+            "executive lounge access ",
+            "free breakfast "
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Grand Guest Room 001",
+        "type": "Guest Rooms",
+        "price": 649.00,
+        "image": [
+            "/src/assets/Images/pexels-albeg-20771828.jpg",
+            "/src/assets/Images/pexels-chrislyn-dsouza-424969149-34496702.jpg",
+            "/src/assets/Images/guest-room-001-3.jpg"
+        ],
+        "details": [
+            "free Wi-Fi ",
+            "air conditioning ",
+            "smart TV "
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Presidential Suite 001",
+        "type": "Presidential Suite",
+        "price": 2499.00,
+        "image": [
+            "/src/assets/Images/pexels-ranamatloob567-26886814.jpg",
+            "/src/assets/Images/presidential-suite-001-2.jpg",
+            "/src/assets/Images/presidential-suite-001-3.jpg"
+        ],
+        "details": [
+            "two bedrooms",
+            "private dining room",
+            "panoramic city view",
+            "butler service",
+            "jacuzzi"
+        ]
+    }
+]
