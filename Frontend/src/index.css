@@ -32,6 +32,7 @@
   background: var(--btn-bg);
   color: var(--btn-text);
   font-weight: 600;
+  border-radius: 8px;
   font-size: 16px;
   cursor: pointer;
 }
