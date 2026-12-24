@@ -6,8 +6,8 @@ import { api } from "../api";
 const roomOptions = [
   { label: "All", type: null },
   { label: "Guest Rooms", type: "Guest Room" },
-  { label: "Executive", type: "Executive Suites" },
-  { label: "Presidential", type: "Presidential Suites" },
+  { label: "Executive", type: "Executive Suite" },
+  { label: "Presidential", type: "Presidential Suite" },
 ];
 
 function Rooms() {
