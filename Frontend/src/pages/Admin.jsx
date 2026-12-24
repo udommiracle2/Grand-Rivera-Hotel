@@ -6,7 +6,7 @@ import { useAuth } from "../context/useAuth";
 const ROOM_TYPES = ["Guest Room", "Executive Suite", "Presidential Suite"];
 
 const inputClass =
-    "w-full bg-transparent border border-[#E8D8B9]/60 rounded-lg px-4 py-3 outline-none focus:border-[#FF8C2B]";
+    "w-full bg-transparent border border-(--text) rounded-lg px-4 py-3 outline-none focus:border-[#FF8C2B]";
 
 const emptyForm = { title: "", type: ROOM_TYPES[0], price: "", details: "" };
 
@@ -118,7 +118,7 @@ function RoomsTab() {
         <div className="grid lg:grid-cols-2 gap-8">
             <form
                 onSubmit={handleSubmit}
-                className="border border-[#E8D8B9]/60 rounded-2xl p-6 flex flex-col gap-4 self-start"
+                className="border border-(--text) rounded-2xl p-6 flex flex-col gap-4 self-start"
             >
                 <h2 className="text-2xl font-bold">
                     {editing ? `Edit: ${editing.title}` : "Add a room"}
@@ -236,7 +236,7 @@ function RoomsTab() {
                         <button
                             type="button"
                             onClick={resetForm}
-                            className="px-5 border border-[#E8D8B9]/60 rounded-lg font-semibold hover:opacity-85 transition"
+                            className="px-5 border border-(--text) rounded-lg font-semibold hover:opacity-85 transition"
                         >
                             Cancel
                         </button>
@@ -251,8 +251,8 @@ function RoomsTab() {
                     <div
                         key={room.id}
                         className={`border rounded-xl p-3 flex items-center gap-4 ${editing?.id === room.id
-                                ? "border-[#FF8C2B]"
-                                : "border-[#E8D8B9]/60"
+                                ? "border-(--bg)"
+                                : "border-(--text)"
                             }`}
                     >
                         {room.image[0] ? (
@@ -262,7 +262,7 @@ function RoomsTab() {
                                 className="w-20 h-20 rounded-lg object-cover"
                             />
                         ) : (
-                            <div className="w-20 h-20 rounded-lg border border-[#E8D8B9]/60" />
+                            <div className="w-20 h-20 rounded-lg border border-(--text)" />
                         )}
                         <div className="grow">
                             <p className="font-semibold">{room.title}</p>
@@ -273,7 +273,7 @@ function RoomsTab() {
                         <div className="flex gap-2">
                             <button
                                 onClick={() => startEdit(room)}
-                                className="border border-[#E8D8B9]/60 rounded-lg px-3 py-1 text-sm hover:bg-(--text) hover:text-(--bg) transition"
+                                className="border border-(--text) rounded-lg px-3 py-1 text-sm hover:bg-(--text) hover:text-(--bg) transition"
                             >
                                 Edit
                             </button>
@@ -313,7 +313,7 @@ function BookingsTab() {
             </h2>
             <table className="w-full text-left border-collapse min-w-[720px]">
                 <thead>
-                    <tr className="border-b border-[#E8D8B9]/60">
+                    <tr className="border-b border-(--text)">
                         {["Reference", "Room", "Guest", "Dates", "Total", "Status"].map(
                             (h) => (
                                 <th key={h} className="py-2 pr-4 font-semibold">
@@ -325,7 +325,7 @@ function BookingsTab() {
                 </thead>
                 <tbody>
                     {bookings.map((b) => (
-                        <tr key={b.id} className="border-b border-[#E8D8B9]/30">
+                        <tr key={b.id} className="border-b border-(--text)">
                             <td className="py-2 pr-4 font-mono">{b.reference}</td>
                             <td className="py-2 pr-4">{b.room_title}</td>
                             <td className="py-2 pr-4">

@@ -30,7 +30,7 @@ function Navbar() {
     return (
         <nav className='sticky top-0 z-50 bg-[var(--bg)] text-[var(--text)] px-6 py-4 transition-colors duration-500'>
             <div className='flex flex-wrap items-center justify-between'>
-                <h2 className='pinyon-script-regular text-[28px] md:text-[36px]'>Grand Rivera</h2>
+                <Link to="/">  <h2 className='pinyon-script-regular text-[28px] md:text-[36px]'>Grand Rivera</h2> </Link>
                 
                 <div className='flex items-center gap-4 md:order-3'>
                     {user && (

@@ -31,7 +31,7 @@ function Rooms() {
   return (
     <div className="py-15 px-5 bg-(--bg) text-(--text)">
       {/* Tabs */}
-      <div className="relative grid grid-cols-4 w-full border border-(--text)/60 max-w-2xl mx-auto rounded-full p-1">
+      <div className="relative grid grid-cols-4 w-full border border-(--text) max-w-2xl mx-auto rounded-full p-1">
         {/* Sliding pill */}
         <span
           className="absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/4)] rounded-full bg-(--text) transition-transform duration-300"
