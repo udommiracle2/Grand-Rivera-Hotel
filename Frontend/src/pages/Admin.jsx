@@ -250,7 +250,7 @@ function RoomsTab() {
                 {rooms.map((room) => (
                     <div
                         key={room.id}
-                        className={`border rounded-xl p-3 gap-4 ${editing?.id === room.id
+                        className={`border rounded-xl p-3 flex flex-row justify-center item-center gap-4 ${editing?.id === room.id
                                 ? "border-(--bg)"
                                 : "border-(--text)"
                             }`}
@@ -267,7 +267,7 @@ function RoomsTab() {
                                 <img
                                     src={room.image[0]}
                                     alt=""
-                                    className="w-20 h-20 mb-2 rounded-lg object-cover"
+                                    className="w-20 h-20 mb-3 mt-3 rounded-lg object-cover"
                                 />
                             ) : (
                                 <div className="w-20 h-20 rounded-lg border border-(--text)" />
