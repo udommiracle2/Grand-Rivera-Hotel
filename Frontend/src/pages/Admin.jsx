@@ -262,29 +262,31 @@ function RoomsTab() {
                             </p>
                         </div>
 
-                        {room.image[0] ? (
-                            <img
-                                src={room.image[0]}
-                                alt=""
-                                className="w-20 h-20 rounded-lg object-cover"
-                            />
-                        ) : (
-                            <div className="w-20 h-20 rounded-lg border border-(--text)" />
-                        )}
+                        <div>
+                            {room.image[0] ? (
+                                <img
+                                    src={room.image[0]}
+                                    alt=""
+                                    className="w-20 h-20 rounded-lg object-cover"
+                                />
+                            ) : (
+                                <div className="w-20 h-20 rounded-lg border border-(--text)" />
+                            )}
 
-                        <div className="flex gap-2">
-                            <button
-                                onClick={() => startEdit(room)}
-                                className="border border-(--text) rounded-lg px-3 py-1 text-sm hover:bg-(--text) hover:text-(--bg) transition"
-                            >
-                                Edit
-                            </button>
-                            <button
-                                onClick={() => handleDelete(room)}
-                                className="text-red-500 border border-red-500 rounded-lg px-3 py-1 text-sm hover:bg-red-500 hover:text-white transition"
-                            >
-                                Delete
-                            </button>
+                            <div className="flex gap-2">
+                                <button
+                                    onClick={() => startEdit(room)}
+                                    className="border border-(--text) rounded-lg px-3 py-1 text-sm hover:bg-(--text) hover:text-(--bg) transition"
+                                >
+                                    Edit
+                                </button>
+                                <button
+                                    onClick={() => handleDelete(room)}
+                                    className="text-red-500 border border-red-500 rounded-lg px-3 py-1 text-sm hover:bg-red-500 hover:text-white transition"
+                                >
+                                    Delete
+                                </button>
+                            </div>
                         </div>
                     </div>
                 ))}
