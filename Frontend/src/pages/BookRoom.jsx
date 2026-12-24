@@ -104,7 +104,7 @@ function BookRoom() {
             <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
                 <div>
                     <RoomGallery key={room.id} images={room.image} title={room.title} />
-                    <h1 className="text-3xl font-bold mt-4">{room.title}</h1>
+                    <h1 className="font-bold mt-4">{room.title}</h1>
                     <p className="text-xl mt-1">
                         {CURRENCY}
                         {room.price.toLocaleString()} <span className="opacity-70">per night</span>
@@ -126,7 +126,7 @@ function BookRoom() {
                     onSubmit={handleSubmit}
                     className="border border-(--text) rounded-2xl p-6 flex flex-col gap-4"
                 >
-                    <h2 className="text-2xl font-bold">Book this room</h2>
+                    <h2 className="font-bold">Book this room</h2>
 
                     {!user && (
                         <p className="text-sm opacity-80">

@@ -6,8 +6,8 @@ import { api } from "../api";
 const roomOptions = [
   { label: "All", type: null },
   { label: "Guest Rooms", type: "Guest Room" },
-  { label: "Executive", type: "Executive" },
-  { label: "Presidential", type: "Presidential" },
+  { label: "Executive", type: "Executive Suites" },
+  { label: "Presidential", type: "Presidential Suites" },
 ];
 
 function Rooms() {
@@ -77,7 +77,7 @@ function Rooms() {
 
             <div className="p-4 flex flex-col gap-3 grow">
               <div>
-                <h2 className="text-xl font-bold">{room.title}</h2>
+                <h2 className="font-bold">{room.title}</h2>
                 <p>
                   ${room.price.toLocaleString()}{" "}
                   <span className="opacity-70">per night</span>
