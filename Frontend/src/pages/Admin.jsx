@@ -250,7 +250,7 @@ function RoomsTab() {
                 {rooms.map((room) => (
                     <div
                         key={room.id}
-                        className={`border rounded-xl p-3 flex flex-row justify-center item-center gap-4 ${editing?.id === room.id
+                        className={`border rounded-xl p-3 flex flex-col justify-center item-center gap-4 ${editing?.id === room.id
                                 ? "border-(--bg)"
                                 : "border-(--text)"
                             }`}
