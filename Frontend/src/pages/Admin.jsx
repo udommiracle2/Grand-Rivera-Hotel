@@ -255,6 +255,13 @@ function RoomsTab() {
                                 : "border-(--text)"
                             }`}
                     >
+                        <div className="grow">
+                            <p className="font-semibold">{room.title}</p>
+                            <p className="text-sm opacity-70">
+                                {room.type} · ${room.price.toLocaleString()}
+                            </p>
+                        </div>
+
                         {room.image[0] ? (
                             <img
                                 src={room.image[0]}
@@ -264,12 +271,7 @@ function RoomsTab() {
                         ) : (
                             <div className="w-20 h-20 rounded-lg border border-(--text)" />
                         )}
-                        <div className="grow">
-                            <p className="font-semibold">{room.title}</p>
-                            <p className="text-sm opacity-70">
-                                {room.type} · ${room.price.toLocaleString()}
-                            </p>
-                        </div>
+
                         <div className="flex gap-2">
                             <button
                                 onClick={() => startEdit(room)}
